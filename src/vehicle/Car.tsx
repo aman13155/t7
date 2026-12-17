@@ -34,7 +34,6 @@ function Wheel({ position, front }: { position: [number, number, number]; front:
 export function Car({ keys, active, onPosition, resetToken }: CarProps) {
   const body = useRef<RapierRigidBody>(null)
   const yaw = useRef(0)
-  const reportClock = useRef(0)
   useEffect(() => {
     if (!resetToken) return
     body.current?.setTranslation({ x: 0, y: 0.43, z: 3 }, true)
@@ -68,12 +67,8 @@ export function Car({ keys, active, onPosition, resetToken }: CarProps) {
       rigidBody.setRotation({ x: 0, y: Math.sin(yaw.current / 2), z: 0, w: Math.cos(yaw.current / 2) }, true)
     }
 
-    reportClock.current += step
-    if (reportClock.current > 0.14) {
-      reportClock.current = 0
-      const position = rigidBody.translation()
-      onPosition([position.x, position.y, position.z])
-    }
+    const position = rigidBody.translation()
+    onPosition([position.x, position.y, position.z])
   })
 
   return (
