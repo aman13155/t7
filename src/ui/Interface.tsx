@@ -17,13 +17,13 @@ export function Intro({ visible, loading, onStart }: IntroProps) {
         <motion.div className="intro-screen" initial={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.8 }}>
           <div className="intro-grain" />
           <motion.div className="intro-content" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35, duration: 0.8 }}>
-            <div className="intro-kicker"><span className="tiny-sun" /> A LITTLE WORLD BY RILEY HART</div>
+            <div className="intro-kicker"><span className="tiny-sun" /> AMAN · AI/ML · FULL-STACK · BIOINFORMATICS</div>
             <h1>Field<br /><em>Notes.</em></h1>
             <p className="intro-copy">A tiny island for big ideas.<br />Take the long way around.</p>
             <button className="start-button" onClick={onStart} disabled={loading}>
               {loading ? <><span className="loading-dot" /> Setting the scene</> : <>Take a drive <ArrowUpRight size={16} /></>}
             </button>
-            <div className="intro-meta"><span>AN INTERACTIVE PORTFOLIO</span><span>EST. 2025 · 00° 00′ N</span></div>
+            <div className="intro-meta"><span>AN INTERACTIVE PORTFOLIO</span><span>GITHUB · AMAN13155</span></div>
           </motion.div>
           <div className="intro-art" aria-hidden="true">
             <div className="intro-sun" />
@@ -57,8 +57,8 @@ export function Hud({ started, near, keys, mouseMode, onToggleMouse, onReset, on
       {started && (
         <motion.div className="game-ui" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.65 }}>
           <div className="hud-top">
-            <a className="wordmark" href="#home" onClick={(event) => event.preventDefault()}><span className="tiny-sun" /> RILEY HART <span className="wordmark-slash">/</span> FIELD NOTES</a>
-            <div className="hud-status"><span className="status-live" /> OPEN TO GOOD THINGS <span className="hud-year">· 2025</span></div>
+            <a className="wordmark" href="https://github.com/aman13155" target="_blank" rel="noreferrer"><span className="tiny-sun" /> AMAN <span className="wordmark-slash">/</span> FIELD NOTES</a>
+            <div className="hud-status"><span className="status-live" /> RESEARCH · SOFTWARE</div>
             <button className={`mouse-mode-button ${mouseMode ? 'is-active' : ''}`} onClick={onToggleMouse} aria-pressed={mouseMode} title={mouseMode ? 'Mouse drive enabled: move to steer, hold left button to accelerate' : 'Enable mouse driving'}>
               {mouseMode ? 'MOUSE DRIVE ON' : 'MOUSE DRIVE'}
             </button>

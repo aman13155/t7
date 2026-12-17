@@ -5,7 +5,7 @@ import { ArrowDownRight, ArrowUpRight, Compass, ExternalLink, Github, Linkedin, 
 import { useEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { projects, skills, timeline, type Stop } from '../portfolio/content'
+import { certifications, profile, projects, skills, timeline, type Stop } from '../portfolio/content'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -74,15 +74,15 @@ export function PortfolioPanel({ stop, onClose }: PortfolioPanelProps) {
 
                 {stop.id === 'about' && (
                   <section className="about-card">
-                    <div className="portrait-art" aria-hidden="true">
+                    <div className="portrait-art">
                       <div className="portrait-sun" /><div className="portrait-hill hill-back" /><div className="portrait-hill hill-front" />
-                      <div className="portrait-person"><span className="person-head" /><span className="person-body" /></div>
-                      <span className="portrait-caption">somewhere in the woods, probably</span>
+                      <img className="portrait-avatar" src={profile.avatar} alt={`${profile.name} GitHub profile avatar`} />
+                      <span className="portrait-caption">AMAN · GITHUB</span>
                     </div>
                     <div className="about-note">
-                      <span className="note-number">A NOTE FROM RILEY</span>
-                      <p>I like a well-considered detail, a new trail, and the moment a prototype starts to feel like a place. My work sits somewhere between playful and useful — ideally both.</p>
-                      <div className="availability"><span /> Available for select projects</div>
+                      <span className="note-number">A NOTE FROM AMAN</span>
+                      <p>My profile describes me as a recent graduate with research, technical, and problem-solving interests. I learn by exploring real problems and building projects across AI, data, and software.</p>
+                      <a className="availability profile-link" href={profile.github} target="_blank" rel="noreferrer"><span /> View my GitHub profile <ArrowUpRight size={12} /></a>
                     </div>
                   </section>
                 )}
@@ -103,7 +103,7 @@ export function PortfolioPanel({ stop, onClose }: PortfolioPanelProps) {
                           <div className="tag-row">{project.tags.map((tag) => <span className="tag" key={tag}>{tag}</span>)}</div>
                           <div className="project-links">
                             <a href={project.repository} target="_blank" rel="noreferrer"><Github size={12} /> Source</a>
-                            <a href={project.demo} target="_blank" rel="noreferrer"><ExternalLink size={12} /> Live demo</a>
+                            {project.demo && <a href={project.demo} target="_blank" rel="noreferrer"><ExternalLink size={12} /> Live demo</a>}
                           </div>
                         </div>
                       </article>
@@ -115,13 +115,22 @@ export function PortfolioPanel({ stop, onClose }: PortfolioPanelProps) {
                   <section className="skills-wrap">
                     <div className="skills-list">
                       {skills.map((skill, index) => (
-                        <div className="skill-row" key={skill.label}>
-                          <div className="skill-label"><span className="skill-index">0{index + 1}</span>{skill.label}<span className="skill-percent">{skill.value}%</span></div>
-                          <div className="skill-track"><motion.span initial={{ scaleX: 0 }} animate={{ scaleX: skill.value / 100 }} transition={{ duration: 0.8, delay: 0.18 + index * 0.1 }} /></div>
-                        </div>
+                        <motion.div className="skill-row" key={skill.label} initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.12 + index * 0.1 }}>
+                          <div className="skill-label"><span className="skill-index">0{index + 1}</span>{skill.label}</div>
+                          <p className="skill-tools">{skill.tools}</p>
+                        </motion.div>
                       ))}
                     </div>
-                    <div className="tool-cloud"><span>React</span><span>TypeScript</span><span>Three.js</span><span>Figma</span><span>GSAP</span><span>Blender</span><span>CSS</span><span>Creative coding</span></div>
+                    <div className="tool-cloud"><span>LangChain</span><span>FAISS</span><span>Google Drive API</span><span>SHA-256</span><span>CRNN</span><span>Keras</span></div>
+                    <div className="certification-list">
+                      <p className="note-number">CERTIFICATIONS & TRAINING</p>
+                      {certifications.map((certificate) => (
+                        <a href={certificate.url} key={certificate.name} target="_blank" rel="noreferrer">
+                          <span><strong>{certificate.name}</strong><small>{certificate.issuer}</small></span>
+                          <ArrowUpRight size={14} />
+                        </a>
+                      ))}
+                    </div>
                   </section>
                 )}
 
@@ -134,7 +143,7 @@ export function PortfolioPanel({ stop, onClose }: PortfolioPanelProps) {
                         <div><h3>{item.title}</h3><p>{item.place}</p></div>
                       </motion.article>
                     ))}
-                    <div className="timeline-end">TO BE CONTINUED <ArrowDownRight size={14} /></div>
+                    <div className="timeline-end">KEEP LEARNING, KEEP BUILDING <ArrowDownRight size={14} /></div>
                   </section>
                 )}
 
@@ -142,7 +151,7 @@ export function PortfolioPanel({ stop, onClose }: PortfolioPanelProps) {
 
                 <div className="panel-footer">
                   <span>Thanks for taking the scenic route.</span>
-                  <span>RH <span className="footer-spark">✳</span> 2025</span>
+                  <span>AMAN <span className="footer-spark">✳</span> {new Date().getFullYear()}</span>
                 </div>
               </div>
             </div>
@@ -155,25 +164,18 @@ export function PortfolioPanel({ stop, onClose }: PortfolioPanelProps) {
 }
 
 function ContactCard() {
-  const submit = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    const form = new FormData(event.currentTarget)
-    const subject = encodeURIComponent(String(form.get('subject') || 'A little idea'))
-    const message = encodeURIComponent(String(form.get('message') || ''))
-    window.location.href = `mailto:hello@rileyhart.dev?subject=${subject}&body=${message}`
-  }
   return (
     <section className="contact-grid">
-      <form className="contact-form" onSubmit={submit}>
-        <label>Your name<input name="subject" placeholder="The name of your idea" required /></label>
-        <label>A few words<textarea name="message" rows={3} placeholder="Tell me what you're dreaming up..." required /></label>
-        <button className="send-button" type="submit">Write a note <ArrowUpRight size={15} /></button>
-        <span className="form-note">Opens your email app — no forms lost at sea.</span>
-      </form>
+      <div className="contact-profile">
+        <span className="note-number">GITHUB PROFILE</span>
+        <div className="contact-identity"><img src={profile.avatar} alt="" /><strong>@{profile.username}</strong></div>
+        <a className="send-button" href={profile.github} target="_blank" rel="noreferrer">Visit my GitHub <ArrowUpRight size={15} /></a>
+        <span className="form-note">See my public repositories and get in touch through GitHub.</span>
+      </div>
       <div className="contact-links">
-        <a href="mailto:hello@rileyhart.dev"><Mail size={16} /> hello@rileyhart.dev <ArrowUpRight size={14} /></a>
-        <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer"><Linkedin size={16} /> LinkedIn <ArrowUpRight size={14} /></a>
-        <a href="https://github.com/" target="_blank" rel="noreferrer"><Github size={16} /> GitHub <ArrowUpRight size={14} /></a>
+        <a href={`mailto:${profile.email}`}><Mail size={16} /> {profile.email} <ArrowUpRight size={14} /></a>
+        <a href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin size={16} /> LinkedIn <ArrowUpRight size={14} /></a>
+        <a href={profile.github} target="_blank" rel="noreferrer"><Github size={16} /> GitHub <ArrowUpRight size={14} /></a>
       </div>
     </section>
   )

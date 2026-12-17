@@ -1,6 +1,6 @@
-# Field Notes — Interactive Portfolio
+# Aman — Interactive Portfolio
 
-A small, playable island portfolio built with React, TypeScript, Vite, Three.js, React Three Fiber, Rapier, GSAP, Framer Motion, Lenis, and Tailwind CSS.
+A playable island portfolio for Aman, featuring verified education, internships, certifications, and projects in applied machine learning, bioinformatics, secure file workflows, and software development. Built with React, TypeScript, Vite, Three.js, React Three Fiber, Rapier, GSAP, Framer Motion, Lenis, and Tailwind CSS.
 
 After the GitHub Pages workflow finishes, the site is available at [https://aman13155.github.io/t7/](https://aman13155.github.io/t7/).
 
@@ -28,4 +28,4 @@ npm run preview
 
 ## Make it yours
 
-Edit the island stops, project cards, skills, and experience timeline in `src/portfolio/content.ts`. Project repository and demo URLs are project-specific examples; replace them with your own working links. Update the display name, intro copy, and contact details in `src/ui/Interface.tsx` and `src/ui/PortfolioPanel.tsx`.
+Edit the island stops, project cards, skills, and experience timeline in `src/portfolio/content.ts`. The content is based on Aman’s public GitHub profile and repositories. Update it there when profile details or projects change.
