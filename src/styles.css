@@ -474,8 +474,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 }
 
 /* Stable editorial portfolio */
-html { scroll-behavior: smooth; scroll-padding-top: 84px; }
-body, #root { height: auto; min-height: 100%; overflow-x: hidden; overflow-y: auto; }
+html { height: auto; min-height: 100%; overflow-x: hidden; overflow-y: auto; scroll-behavior: smooth; scroll-padding-top: 84px; }
+body, #root { height: auto; min-height: 100%; overflow: visible; }
 body { background: #111612; }
 ::selection { color: #111612; background: #c9f27a; }
 .portfolio-site {
@@ -487,7 +487,7 @@ body { background: #111612; }
   --stroke: rgba(222, 233, 214, .15);
   --lime: #c9f27a;
   min-height: 100vh;
-  overflow: hidden;
+  overflow: clip;
   background: var(--page);
   color: var(--text);
   font-family: "DM Sans", "Avenir Next", sans-serif;
