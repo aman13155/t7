@@ -61,7 +61,7 @@ export function PortfolioPanel({ stop, onClose }: PortfolioPanelProps) {
             aria-label={`${stop.eyebrow} — ${stop.title}`}
           >
             <header className="panel-topline">
-              <span className="panel-mark"><span className="tiny-sun" /> FIELD NOTES <span className="panel-divider">/</span> {stop.label.toUpperCase()}</span>
+              <span className="panel-mark"><span className="tiny-sun" /> AMAN · FIELDWORK <span className="panel-divider">/</span> {stop.label.toUpperCase()}</span>
               <button className="icon-button close-button" onClick={onClose} aria-label="Close portfolio panel"><X size={18} /></button>
             </header>
             <div className="panel-scroll" ref={scrollRef}>
@@ -81,8 +81,14 @@ export function PortfolioPanel({ stop, onClose }: PortfolioPanelProps) {
                     </div>
                     <div className="about-note">
                       <span className="note-number">A NOTE FROM AMAN</span>
-                      <p>My profile describes me as a recent graduate with research, technical, and problem-solving interests. I learn by exploring real problems and building projects across AI, data, and software.</p>
+                      <p>I’m an MCA graduate from the University of Mysore with experience in data analytics and IoT internships. I’m interested in AI, computational biology, and building practical software that connects research with real-world needs.</p>
                       <a className="availability profile-link" href={profile.github} target="_blank" rel="noreferrer"><span /> View my GitHub profile <ArrowUpRight size={12} /></a>
+                      <div className="tool-cloud about-facts">
+                        <span>02 internships</span>
+                        <span>08 certificates</span>
+                        <span>MCA · University of Mysore</span>
+                      </div>
+                      <div className="about-interests"><span className="note-number">OFF-SCREEN</span><p className="panel-intro">Reading · Cycling · Trekking · Photography</p></div>
                     </div>
                   </section>
                 )}
@@ -150,7 +156,7 @@ export function PortfolioPanel({ stop, onClose }: PortfolioPanelProps) {
                 {stop.id === 'contact' && <ContactCard />}
 
                 <div className="panel-footer">
-                  <span>Thanks for taking the scenic route.</span>
+                  <span>Research deeply. Build thoughtfully.</span>
                   <span>AMAN <span className="footer-spark">✳</span> {new Date().getFullYear()}</span>
                 </div>
               </div>
@@ -175,6 +181,7 @@ function ContactCard() {
       <div className="contact-links">
         <a href={`mailto:${profile.email}`}><Mail size={16} /> {profile.email} <ArrowUpRight size={14} /></a>
         <a href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin size={16} /> LinkedIn <ArrowUpRight size={14} /></a>
+        <a href={profile.resume} target="_blank" rel="noreferrer"><ExternalLink size={16} /> Resume <ArrowUpRight size={14} /></a>
         <a href={profile.github} target="_blank" rel="noreferrer"><Github size={16} /> GitHub <ArrowUpRight size={14} /></a>
       </div>
     </section>

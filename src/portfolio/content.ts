@@ -96,6 +96,24 @@ export const projects = [
     accent: '#d78a9b',
     repository: 'https://github.com/aman13155/blockchain-secure-ml-system',
   },
+  {
+    number: '05',
+    name: 'Karnataka Tourism Portal',
+    category: 'Full-stack web · 2025',
+    description: 'A tourism and booking portal with user accounts, booking management, and an admin experience.',
+    tags: ['Node.js', 'Express', 'MongoDB'],
+    accent: '#dbb96f',
+    repository: 'https://github.com/aman13155/karanataka-toursim-website',
+  },
+  {
+    number: '06',
+    name: 'Handwriting Recognition',
+    category: 'Deep learning · 2026',
+    description: 'A convolutional recurrent neural network project for recognizing handwritten text from images.',
+    tags: ['Python', 'Keras', 'CRNN'],
+    accent: '#76a9a0',
+    repository: 'https://github.com/aman13155/Handwriting-Recognition-using-CRNN',
+  },
 ]
 
 export const skills = [
@@ -126,8 +144,10 @@ export const certifications = [
 export const profile = {
   name: 'Aman',
   username: 'aman13155',
+  location: 'Tarikere, Karnataka, India',
   avatar: 'https://avatars.githubusercontent.com/u/160218792?v=4',
   github: 'https://github.com/aman13155',
   linkedin: 'https://www.linkedin.com/in/aman-aa311a215/',
   email: 'Amantarikere1@gmail.com',
+  resume: 'https://drive.google.com/file/d/179dpHNsBX7nViLKq3iFZRxAlREdPpuEP/view?usp=drivesdk',
 }

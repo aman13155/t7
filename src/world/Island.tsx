@@ -44,22 +44,22 @@ function Ground() {
     <>
       <mesh position={[0, -0.9, 0]} scale={[16, 0.9, 11]} receiveShadow>
         <sphereGeometry args={[1, 48, 32]} />
-        <meshStandardMaterial color="#a9c5a1" roughness={0.96} />
+        <meshStandardMaterial color="#526f57" roughness={0.96} />
       </mesh>
       <RigidBody type="fixed" colliders="cuboid" position={[0, -0.21, 0]}>
         <mesh visible={false}><boxGeometry args={[29, 0.42, 19]} /><meshBasicMaterial /></mesh>
       </RigidBody>
       <mesh position={[0, -1.6, 0]} scale={[1, 0.18, 1]}>
         <sphereGeometry args={[16.9, 48, 24]} />
-        <meshStandardMaterial color="#78aaad" roughness={0.52} />
+        <meshStandardMaterial color="#254c50" roughness={0.52} />
       </mesh>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.49, 0]} receiveShadow>
         <planeGeometry args={[200, 200]} />
-        <meshStandardMaterial color="#89c5c6" roughness={0.42} />
+        <meshStandardMaterial color="#315d5e" roughness={0.42} />
       </mesh>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.002, 0]} receiveShadow>
         <planeGeometry args={[28.5, 18.5]} />
-        <meshStandardMaterial color="#a8c99e" roughness={1} />
+        <meshStandardMaterial color="#66825f" roughness={1} />
       </mesh>
     </>
   )
@@ -88,12 +88,12 @@ function Road() {
   return (
     <group>
       <mesh geometry={geometry} receiveShadow>
-        <meshStandardMaterial color="#d7c6a5" roughness={1} />
+        <meshStandardMaterial color="#b4a078" roughness={1} />
       </mesh>
       {[-1, 1].map((side) => (
         <mesh key={side} position={[side * 0.18, 0.02, 0]} receiveShadow>
           <planeGeometry args={[0.035, 0.025]} />
-          <meshStandardMaterial color="#eee0bf" />
+          <meshStandardMaterial color="#d7cb9e" />
         </mesh>
       ))}
     </group>
@@ -121,9 +121,9 @@ function OrchardTree({ position, scale = 1 }: { position: [number, number, numbe
   return (
     <group position={position} scale={scale}>
       <mesh position={[0, 0.36, 0]} castShadow><cylinderGeometry args={[0.09, 0.13, 0.72, 7]} /><meshStandardMaterial color="#8a6b4f" /></mesh>
-      <mesh position={[0, 0.92, 0]} castShadow><icosahedronGeometry args={[0.56, 1]} /><meshStandardMaterial color="#6e9a72" flatShading roughness={0.9} /></mesh>
-      <mesh position={[-0.31, 0.76, 0.1]} castShadow><icosahedronGeometry args={[0.35, 0]} /><meshStandardMaterial color="#84a979" flatShading /></mesh>
-      <mesh position={[0.27, 0.78, -0.12]} castShadow><icosahedronGeometry args={[0.36, 0]} /><meshStandardMaterial color="#789f74" flatShading /></mesh>
+      <mesh position={[0, 0.92, 0]} castShadow><icosahedronGeometry args={[0.56, 1]} /><meshStandardMaterial color="#50774f" flatShading roughness={0.9} /></mesh>
+      <mesh position={[-0.31, 0.76, 0.1]} castShadow><icosahedronGeometry args={[0.35, 0]} /><meshStandardMaterial color="#668858" flatShading /></mesh>
+      <mesh position={[0.27, 0.78, -0.12]} castShadow><icosahedronGeometry args={[0.36, 0]} /><meshStandardMaterial color="#5a7f51" flatShading /></mesh>
     </group>
   )
 }
@@ -227,7 +227,7 @@ function Building({ stop, onSelect }: { stop: Stop; onSelect: () => void }) {
 function Decor() {
   return (
     <group>
-      {pineSpots.map(([x, y, z, scale], index) => <Pine key={index} position={[x, y, z]} scale={scale} tone={index % 2 ? '#567d66' : '#63886b'} />)}
+      {pineSpots.map(([x, y, z, scale], index) => <Pine key={index} position={[x, y, z]} scale={scale} tone={index % 2 ? '#345c49' : '#456b4e'} />)}
       {orchardSpots.map(([x, y, z, scale], index) => <OrchardTree key={index} position={[x, y, z]} scale={scale} />)}
       {rockSpots.map(([x, y, z], i) => (
         <mesh key={`rock-${i}`} position={[x, y, z]} rotation={[0.2 * i, 0.3 * i, 0]} castShadow>
@@ -294,11 +294,11 @@ function IslandScene({ keys, active, onStop, resetToken, onReset, onReady, onPos
 
   return (
     <>
-      <color attach="background" args={['#a9d8da']} />
-      <fog attach="fog" args={['#a9d8da', 24, 62]} />
-      <ambientLight intensity={1.3} color="#fff3dc" />
-      <directionalLight position={[-8, 16, 7]} intensity={2.1} color="#fff0d4" castShadow shadow-mapSize={[1024, 1024]} shadow-camera-left={-22} shadow-camera-right={22} shadow-camera-top={22} shadow-camera-bottom={-22} />
-      <hemisphereLight args={['#d7f0ec', '#73846b', 0.65]} />
+      <color attach="background" args={['#182620']} />
+      <fog attach="fog" args={['#182620', 24, 62]} />
+      <ambientLight intensity={1.05} color="#d9e2c2" />
+      <directionalLight position={[-8, 16, 7]} intensity={2} color="#ffe0a5" castShadow shadow-mapSize={[1024, 1024]} shadow-camera-left={-22} shadow-camera-right={22} shadow-camera-top={22} shadow-camera-bottom={-22} />
+      <hemisphereLight args={['#b7d4c3', '#354c3c', 0.7]} />
       <Suspense fallback={null}>
         <Physics gravity={[0, -9.81, 0]} timeStep="vary">
           <SceneReady onReady={onReady} />
@@ -312,11 +312,11 @@ function IslandScene({ keys, active, onStop, resetToken, onReset, onReady, onPos
       </Suspense>
       <mesh position={[-17, 4, -15]} rotation={[0, 0, -0.2]}>
         <sphereGeometry args={[3.5, 24, 16]} />
-        <meshBasicMaterial color="#f7e5be" />
+        <meshBasicMaterial color="#d3ba7c" />
       </mesh>
       <mesh position={[17, 5, -12]}>
         <sphereGeometry args={[2.5, 20, 16]} />
-        <meshBasicMaterial color="#f7e5be" />
+        <meshBasicMaterial color="#d3ba7c" />
       </mesh>
     </>
   )
@@ -330,7 +330,7 @@ export function Island({ keys, active, onStop, resetToken, onReset, onReady }: I
       dpr={[1, 1.5]}
       camera={{ position: [0, 7, 13], fov: 42, near: 0.1, far: 100 }}
       gl={{ antialias: true, alpha: false, powerPreference: 'high-performance' }}
-      onCreated={({ gl }) => { gl.setClearColor('#a9d8da'); gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 1.12 }}
+      onCreated={({ gl }) => { gl.setClearColor('#182620'); gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 1.16 }}
     >
       <IslandScene
         keys={keys}
