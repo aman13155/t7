@@ -1,151 +1,101 @@
-import { lazy, Suspense, useCallback, useEffect, useRef, useState, type PointerEvent } from 'react'
-import { useReducedMotion } from 'framer-motion'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { useDriveKeys } from './vehicle/controls'
-import { stops, type Stop } from './portfolio/content'
-import { Hud, Intro, MiniHint } from './ui/Interface'
-import { PortfolioPanel } from './ui/PortfolioPanel'
+import { ArrowDown, ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail } from 'lucide-react'
+import type { CSSProperties } from 'react'
+import { certifications, profile, projects, skills, timeline } from './portfolio/content'
 
-const Island = lazy(() => import('./world/Island').then((module) => ({ default: module.Island })))
-
-gsap.registerPlugin(ScrollTrigger)
+const focusAreas = ['Applied AI', 'Computational biology', 'Product engineering']
 
 export default function App() {
-  const keys = useDriveKeys()
-  const reducedMotion = useReducedMotion()
-  const [started, setStarted] = useState(false)
-  const [worldRequested, setWorldRequested] = useState(false)
-  const [launching, setLaunching] = useState(false)
-  const [loading, setLoading] = useState(true)
-  const [openStop, setOpenStop] = useState<Stop | null>(null)
-  const [near, setNear] = useState<Stop | null>(null)
-  const [mouseMode, setMouseMode] = useState(false)
-  const [resetToken, setResetToken] = useState(0)
-  const startedRef = useRef<HTMLDivElement>(null)
-  const isMobile = typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => setLoading(false), 1150)
-    return () => window.clearTimeout(timer)
-  }, [])
-
-  useEffect(() => {
-    if (started || reducedMotion) return
-    const tween = gsap.to('.intro-island', { y: -7, duration: 2.8, repeat: -1, yoyo: true, ease: 'sine.inOut', stagger: 0.4 })
-    gsap.to('.intro-sun', { scale: 1.04, duration: 3.4, repeat: -1, yoyo: true, ease: 'sine.inOut' })
-    return () => { tween.kill(); gsap.killTweensOf('.intro-sun') }
-  }, [started, reducedMotion])
-
-  useEffect(() => {
-    if (!started) return
-    const keyDown = (event: KeyboardEvent) => {
-      if (event.key.toLowerCase() === 'r') setResetToken((value) => value + 1)
-      if (event.key === 'Escape') setOpenStop(null)
-    }
-    window.addEventListener('keydown', keyDown)
-    return () => window.removeEventListener('keydown', keyDown)
-  }, [started])
-
-  const handleStop = useCallback((stop: Stop | null) => {
-    setNear(stop)
-    if (stop) setOpenStop(stop)
-  }, [])
-
-  const reset = useCallback(() => {
-    setOpenStop(null)
-    setNear(null)
-    setResetToken((value) => value + 1)
-  }, [])
-
-  const worldReady = useCallback(() => {
-    setStarted(true)
-    setLaunching(false)
-  }, [])
-
-  const openById = (id: Stop['id']) => {
-    const stop = stops.find((item) => item.id === id)
-    if (stop) setOpenStop(stop)
-  }
-
-  const changeMouseMode = (enabled: boolean) => {
-    keys.current.mouseMode = enabled
-    keys.current.mouseSteer = 0
-    keys.current.mouseForward = false
-    keys.current.mouseBrake = false
-    setMouseMode(enabled)
-  }
-
-  const updateMouseSteering = (event: PointerEvent<HTMLDivElement>) => {
-    if (!keys.current.mouseMode || event.pointerType !== 'mouse') return
-    const bounds = event.currentTarget.getBoundingClientRect()
-    const position = ((event.clientX - bounds.left) / bounds.width) * 2 - 1
-    const deadZone = 0.12
-    keys.current.mouseSteer = Math.abs(position) < deadZone
-      ? 0
-      : Math.sign(position) * (Math.abs(position) - deadZone) / (1 - deadZone)
-  }
-
-  const handleMouseDown = (event: PointerEvent<HTMLDivElement>) => {
-    if (!keys.current.mouseMode || event.pointerType !== 'mouse') return
-    if (event.button === 0) keys.current.mouseForward = true
-    if (event.button === 2) keys.current.mouseBrake = true
-    if (event.button === 0 || event.button === 2) event.currentTarget.setPointerCapture(event.pointerId)
-  }
-
-  const handleMouseUp = (event: PointerEvent<HTMLDivElement>) => {
-    if (event.button === 0) keys.current.mouseForward = false
-    if (event.button === 2) keys.current.mouseBrake = false
-  }
-
-  const releaseMouseControls = () => {
-    keys.current.mouseForward = false
-    keys.current.mouseBrake = false
-    keys.current.mouseSteer = 0
-  }
-
-  const preventMouseContextMenu = (event: React.MouseEvent<HTMLDivElement>) => {
-    if (keys.current.mouseMode) event.preventDefault()
-  }
-
-  const start = () => {
-    if (!loading && !launching) {
-      setLaunching(true)
-      setWorldRequested(true)
-    }
-  }
-
   return (
-    <main className="experience" ref={startedRef}>
-      <div
-        className="world-canvas"
-        onPointerMove={updateMouseSteering}
-        onPointerDown={handleMouseDown}
-        onPointerUp={handleMouseUp}
-        onPointerCancel={releaseMouseControls}
-        onPointerLeave={releaseMouseControls}
-        onContextMenu={preventMouseContextMenu}
-      >
-        {worldRequested && (
-          <Suspense fallback={null}>
-            <Island keys={keys} active={started && !openStop} onStop={handleStop} resetToken={resetToken} onReset={reset} onReady={worldReady} />
-          </Suspense>
-        )}
-      </div>
-      <Intro visible={!started} loading={loading || launching} onStart={start} />
-      <Hud
-        started={started}
-        near={near?.id ?? null}
-        keys={keys}
-        mouseMode={mouseMode}
-        onToggleMouse={() => changeMouseMode(!mouseMode)}
-        onReset={reset}
-        onOpenStop={openById}
-      />
-      {started && <MiniHint near={near?.id ?? null} onOpen={() => near && setOpenStop(near)} />}
-      <PortfolioPanel stop={openStop} onClose={() => setOpenStop(null)} />
-      {!started && <span className="screen-reader-only">An interactive 3D portfolio island is loading.</span>}
-      {isMobile && <span className="screen-reader-only">Touch and hold the on-screen arrows to drive.</span>}
+    <main className="portfolio-site">
+      <header className="site-header">
+        <a className="site-brand" href="#top" aria-label="Aman, home"><span className="brand-mark">A.</span><span>AMAN <i>/</i> PORTFOLIO</span></a>
+        <nav className="site-nav" aria-label="Main navigation">
+          <a href="#work">Work</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <a className="availability-pill" href={`mailto:${profile.email}`}><span /> Open to opportunities</a>
+      </header>
+
+      <section className="hero-section" id="top">
+        <div className="hero-copy">
+          <p className="section-eyebrow"><span>01</span> INDEPENDENT THINKER · CURIOUS BUILDER</p>
+          <h1>Research to<br /><span>real-world</span><br />systems<span className="hero-period">.</span></h1>
+          <p className="hero-description">I’m Aman — an AI and software developer drawn to ambitious questions, thoughtful engineering, and technology that makes a difference.</p>
+          <div className="hero-actions">
+            <a className="button-primary" href="#work">Explore selected work <ArrowDownRight size={16} /></a>
+            <a className="text-link" href={profile.resume} target="_blank" rel="noreferrer">View résumé <ArrowUpRight size={15} /></a>
+          </div>
+          <div className="hero-focus">
+            {focusAreas.map((area, index) => <span key={area}><i>0{index + 1}</i>{area}</span>)}
+          </div>
+        </div>
+        <div className="hero-art" aria-label="Abstract illustration of connected research ideas" role="img">
+          <div className="art-grid" />
+          <div className="art-orbit orbit-outer" />
+          <div className="art-orbit orbit-inner" />
+          <div className="art-center"><span>IDEA</span><b>→</b><span>IMPACT</span></div>
+          <div className="art-node node-top">AI<span>01</span></div>
+          <div className="art-node node-left">DATA<span>02</span></div>
+          <div className="art-node node-right">LIFE SCIENCE<span>03</span></div>
+          <div className="art-node node-bottom">SOFTWARE<span>04</span></div>
+          <p className="art-caption">CURIOSITY, MADE USEFUL <span>12° 18′ N</span></p>
+          <span className="art-star star-one">✳</span><span className="art-star star-two">✳</span>
+        </div>
+        <div className="hero-bottom"><span>BASED IN KARNATAKA, INDIA</span><a href="#work">SCROLL TO EXPLORE <ArrowDown size={13} /></a><span>AVAILABLE WORLDWIDE</span></div>
+      </section>
+
+      <section className="work-section content-section" id="work">
+        <div className="section-heading">
+          <div><p className="section-eyebrow"><span>02</span> SELECTED WORK · 2025—26</p><h2>Built to <em>matter.</em></h2></div>
+          <p>A few experiments and tools at the intersection of machine learning, research, and useful software.</p>
+        </div>
+        <div className="project-grid">
+          {projects.map((project, index) => (
+            <article className="work-card" key={project.number} style={{ '--project-accent': project.accent } as CSSProperties}>
+              <div className={`work-visual work-visual-${index + 1}`} aria-hidden="true">
+                <span className="visual-index">{project.number} / 06</span>
+                <span className="visual-symbol">{['◉', '⌘', '✳', '⬡', '↗', '⌁'][index]}</span>
+                <span className="visual-label">{project.category.split(' · ')[0]}</span>
+                <span className="visual-line" />
+              </div>
+              <div className="work-card-content">
+                <p className="work-category">{project.category}</p>
+                <h3>{project.name}<span>{project.number}</span></h3>
+                <p className="work-description">{project.description}</p>
+                <div className="work-tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+                <div className="work-links">
+                  <a href={project.repository} target="_blank" rel="noreferrer"><Github size={14} /> Source code <ArrowUpRight size={13} /></a>
+                  {project.demo && <a href={project.demo} target="_blank" rel="noreferrer">Live demo <ArrowUpRight size={13} /></a>}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="about-section content-section" id="about">
+        <div className="about-heading">
+          <p className="section-eyebrow"><span>03</span> A LITTLE ABOUT ME</p>
+          <h2>Good work starts<br />with <em>good questions.</em></h2>
+        </div>
+        <div className="about-content">
+          <p className="about-lede">I’m an MCA graduate from the University of Mysore, with hands-on experience in data analytics and IoT. I like exploring how AI and data can help us understand complex problems — from biological systems to everyday workflows.</p>
+          <div className="about-columns">
+            <div className="about-column"><h3>What I work with</h3>{skills.map((skill) => <div className="skill-entry" key={skill.label}><span>{skill.label}</span><p>{skill.tools}</p></div>)}</div>
+            <div className="about-column"><h3>Where I’ve been</h3><div className="timeline-list">{timeline.map((item) => <article key={item.year}><span>{item.year}</span><div><h4>{item.title}</h4><p>{item.place}</p></div></article>)}</div></div>
+          </div>
+          <div className="cert-row"><span>ALWAYS LEARNING</span>{certifications.slice(0, 3).map((certificate) => <a href={certificate.url} key={certificate.name} target="_blank" rel="noreferrer">{certificate.name}<ArrowUpRight size={13} /></a>)}</div>
+        </div>
+      </section>
+
+      <section className="contact-section content-section" id="contact">
+        <div className="contact-copy"><p className="section-eyebrow"><span>04</span> HAVE A GOOD ONE IN MIND?</p><h2>Let’s make<br /><em>it useful.</em></h2><a className="button-primary" href={`mailto:${profile.email}`}>Say hello <Mail size={15} /></a></div>
+        <div className="contact-details"><p>Open to thoughtful projects, research conversations, and opportunities to build something that matters.</p><a href={`mailto:${profile.email}`}>{profile.email}<ArrowUpRight size={15} /></a><div className="social-links"><a href={profile.github} target="_blank" rel="noreferrer"><Github size={16} /> GitHub</a><a href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin size={16} /> LinkedIn</a></div></div>
+        <span className="contact-mark">A.</span>
+      </section>
+
+      <footer className="site-footer"><a className="site-brand" href="#top"><span className="brand-mark">A.</span><span>MADE WITH INTENTION.</span></a><span>© {new Date().getFullYear()} AMAN · KARNATAKA, INDIA</span><a href="#top">BACK TO TOP ↑</a></footer>
     </main>
   )
 }
