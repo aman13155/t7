@@ -663,3 +663,41 @@ body { background: #111612; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+.orbit-outer {
+  border-top-color: transparent;
+  border-right-color: rgba(201,242,122,.62);
+  animation: orbit-turn 42s linear infinite;
+}
+.orbit-inner {
+  border-top-color: transparent;
+  border-right-color: rgba(201,242,122,.48);
+  animation: orbit-turn-reverse 29s linear infinite;
+}
+.art-center { animation: center-breathe 5s ease-in-out infinite; }
+.work-card { transition: border-color .25s ease, background .25s ease, transform .3s ease, box-shadow .3s ease; }
+.work-card:hover { transform: translateY(-4px); box-shadow: 0 16px 38px rgba(0,0,0,.2); }
+.work-visual::before { animation: orbit-turn 38s linear infinite; }
+.work-visual::after { animation: orbit-turn-reverse 25s linear infinite; }
+@supports (animation-timeline: view()) {
+  .work-card { animation: card-reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+}
+@supports (animation-timeline: scroll()) {
+  body::before {
+    position: fixed; z-index: 20; top: 0; right: 0; left: 0; height: 2px;
+    background: linear-gradient(90deg, #c9f27a, #f0a36f);
+    content: ""; transform: scaleX(0); transform-origin: left center;
+    animation: reading-progress linear both; animation-timeline: scroll(root block);
+  }
+}
+@keyframes orbit-turn { to { rotate: 1turn; } }
+@keyframes orbit-turn-reverse { to { rotate: -1turn; } }
+@keyframes center-breathe {
+  0%, 100% { box-shadow: 0 0 34px rgba(201,242,122,.06); }
+  50% { box-shadow: 0 0 58px rgba(201,242,122,.2); }
+}
+@keyframes card-reveal { from { opacity: .35; } to { opacity: 1; } }
+@keyframes reading-progress { to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .orbit-outer, .orbit-inner, .art-center, .work-visual::before, .work-visual::after,
+  .work-card, body::before { animation: none !important; }
+}
